@@ -211,7 +211,8 @@ r = await agent.call('/api/admin/goals');
 ok(r.status === 403, 'agent cannot edit goals');
 r = await agent.call('/api/admin/my-work');
 ok(r.json?.data?.team?.goal?.target_revenue == 10000, 'agent sees the month goal on My day', r.json?.data?.team);
-r = await owner.call(`/api/owner/overview?${win}`);
+// The overview's goal month is the month of `to`: a window ending tomorrow is next month on a month's last day.
+r = await owner.call(`/api/owner/overview?from=${new Date(Date.now() - 864e5).toISOString()}&to=${new Date(Date.now() + 1000).toISOString()}`);
 ok(r.json?.data?.month_goal?.goal?.target_delivered === 60, 'overview carries the month goal', r.json?.data?.month_goal);
 
 // Return after delivery reverses the sale and gives the stock back
