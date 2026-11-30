@@ -587,7 +587,8 @@ export default function ProductsPage() {
                         </button>
                     </div>
 
-                    <div className="grid lg:grid-cols-4 gap-8">
+                    {/* grid-cols-1 (minmax(0,1fr)): an auto column grew to the cards' intrinsic width and pushed the page past the screen on phones. */}
+                    <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
                         {/* Left Sidebar - Filters (Desktop only) */}
                         <div className="hidden lg:block lg:col-span-1">
                             <div className="bg-white rounded-lg p-6 border border-gray-200 sticky top-4">
@@ -662,7 +663,7 @@ export default function ProductsPage() {
 
                             {/* Pagination */}
                             {!productsLoading && totalCount > ITEMS_PER_PAGE && (
-                                <div className="mt-12 flex items-center justify-center gap-2">
+                                <div className="mt-12 flex flex-wrap items-center justify-center gap-2">
                                     <button
                                         onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
                                         disabled={currentPage === 1}

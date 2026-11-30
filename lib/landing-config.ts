@@ -18,6 +18,7 @@ export const HOME_SECTIONS = [
     'reviews',
     'how_to_order',
     'faq',
+    'shop_location',
 ] as const;
 export type HomeSectionKey = (typeof HOME_SECTIONS)[number];
 

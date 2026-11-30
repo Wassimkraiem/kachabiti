@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { FormInput, FormTextarea } from "@/components/forms";
 import { headerConfig } from "@/lib/config";
 import Image from "next/image";
+import { SHOP_COORDS } from "@/components/landing/ShopLocation";
 
 type Locale = "en" | "fr" | "ar";
 
@@ -102,7 +103,6 @@ export default function ContactPage({ params }: { params: Promise<{ locale: Loca
     const { locale: rawLocale } = use(params);
     const locale: Locale = ["en", "fr", "ar"].includes(rawLocale as string) ? (rawLocale as Locale) : "en";
     const text = content[locale];
-    const mapAddress = encodeURIComponent(headerConfig.contact.location);
 
     type ContactFormData = {
         firstName: string;
@@ -216,7 +216,7 @@ export default function ContactPage({ params }: { params: Promise<{ locale: Loca
                     <div className="rounded-lg overflow-hidden border border-neutral-200 ">
                         <iframe
                             title="map"
-                            src={`https://www.google.com/maps?q=${mapAddress}&output=embed`}
+                            src={`https://www.google.com/maps?q=${SHOP_COORDS}&z=16&hl=${locale}&output=embed`}
                             className="w-full h-full"
                             loading="lazy"
                             referrerPolicy="no-referrer-when-downgrade"

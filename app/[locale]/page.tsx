@@ -17,6 +17,8 @@ import ProductShowcase from "@/components/landing/ProductShowcase";
 import NewArrivals from "@/components/landing/NewArrivals";
 import CollectionSpotlight from "@/components/landing/CollectionSpotlight";
 import HowToOrder from "@/components/landing/HowToOrder";
+import ShopLocation from "@/components/landing/ShopLocation";
+import { defaultLanguage } from "@/lib/language-utils";
 import type { LandingProduct, SpotlightCollection } from "@/lib/landing-products";
 import { DEFAULT_LANDING_CONFIG, type HomeSectionKey, type LandingConfig } from "@/lib/landing-config";
 import JsonLd from "@/components/JsonLd";
@@ -132,7 +134,7 @@ async function getHomeSections(): Promise<Record<'categories' | 'topProducts' | 
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: requestedLocale } = await params;
-  const locale = requestedLocale || 'ar';
+  const locale = requestedLocale || defaultLanguage;
   // All home sections come from the Next.js data cache and render in the first HTML
   // (instead of each section fetching after hydration).
   const [landing, home] = await Promise.all([getLandingData(locale), getHomeSections()]);
@@ -158,6 +160,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     reviews: SHOW_RATINGS ? <CustomerFeedback initialReviews={home.reviews} /> : null,
     how_to_order: <HowToOrder locale={locale} freeShippingThreshold={landing.freeShippingThreshold} />,
     faq: <FAQ />,
+    shop_location: <ShopLocation locale={locale} />,
   };
 
   return (

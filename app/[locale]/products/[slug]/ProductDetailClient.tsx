@@ -613,7 +613,7 @@ export default function ProductDetailClient({ initialData, freeShippingThreshold
                     <span className="max-w-[40ch] truncate text-[var(--wool-ink)]" aria-current="page">{productName}</span>
                 </nav>
 
-                <div className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
+                <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
                     {/* Gallery */}
                     <div
                         className="relative lg:sticky lg:top-6 lg:self-start"
@@ -869,7 +869,7 @@ export default function ProductDetailClient({ initialData, freeShippingThreshold
             <div className="woven-band" aria-hidden="true" />
 
             {/* The piece: description and details */}
-            <section className="mx-auto grid max-w-7xl gap-10 px-4 py-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14 lg:py-16">
+            <section className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14 lg:py-16">
                 <div>
                     <h2 className="font-[family-name:var(--font-kufi)] text-2xl font-bold">{text.aboutPiece}</h2>
                     {description && (
@@ -918,7 +918,7 @@ export default function ProductDetailClient({ initialData, freeShippingThreshold
             <>
             {/* Reviews */}
             <section id="reviews" className="scroll-mt-6 bg-[#f7f3ee]">
-                <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14 lg:py-16">
+                <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14 lg:py-16">
                     <div>
                         <h2 className="font-[family-name:var(--font-kufi)] text-2xl font-bold">{text.reviewsTitle}</h2>
                         <div className="mt-4 flex items-center gap-3">

@@ -26,7 +26,7 @@ export function siteJsonLd(locale: string) {
                 url: SITE_URL,
                 logo: absoluteUrl('/assets/images/logoKachabity.jpg'),
                 description: 'Handcrafted traditional Tunisian clothing: kachabia, burnous, dengri, chechia.',
-                address: { '@type': 'PostalAddress', addressLocality: 'Khniss', addressRegion: 'Monastir', addressCountry: 'TN' },
+                address: { '@type': 'PostalAddress', addressLocality: 'Monastir', addressRegion: 'Monastir', addressCountry: 'TN' },
                 contactPoint: {
                     '@type': 'ContactPoint',
                     telephone: headerConfig.contact.phone.replace(/\s+/g, ''),

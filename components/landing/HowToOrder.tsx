@@ -72,7 +72,7 @@ export default function HowToOrder({ locale, freeShippingThreshold }: HowToOrder
                     {t.title}
                 </h2>
 
-                <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)] lg:gap-12">
+                <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)] lg:gap-12">
                     <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
                         {steps.map((step, index) => (
                             <li key={step.title} className="border-t-2 border-[var(--wool-camel)]/40 pt-5 text-start">

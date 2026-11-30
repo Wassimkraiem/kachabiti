@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import MobileTabBar from "@/components/layout/MobileTabBar";
 import { LanguageProvider } from '@/lib/language-context';
-import { isRTL } from '@/lib/language-utils';
+import { defaultLanguage, isRTL } from '@/lib/language-utils';
 import { CartProvider } from '@/lib/cart-context';
 import CartDrawer from '@/components/cart/CartDrawer';
 import TrafficSource from '@/components/layout/TrafficSource';
 import StaticHeader from '@/components/layout/StaticHeader';
 import Footer from '@/components/footer/Footer';
+import VisitShopPrompt from '@/components/layout/VisitShopPrompt';
 import { Suspense } from 'react';
 import { headers } from "next/headers";
 
@@ -76,7 +77,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         alternates: {
             canonical: path,
             languages: Object.fromEntries(
-                ["en", "fr", "ar", "x-default"].map((l) => [l, path.replace(/^\/(en|fr|ar)(?=\/|$)/, `/${l === "x-default" ? "ar" : l}`)])
+                ["en", "fr", "ar", "x-default"].map((l) => [l, path.replace(/^\/(en|fr|ar)(?=\/|$)/, `/${l === "x-default" ? defaultLanguage : l}`)])
             ),
         },
     };
@@ -89,7 +90,7 @@ export default async function LocaleLayout({
     children: React.ReactNode;
     params: Promise<{ locale: string }>;
 }) {
-    const { locale } = await params || { locale: 'ar' };
+    const { locale } = await params || { locale: defaultLanguage };
 
     return (
         <LanguageProvider locale={locale}>
@@ -103,6 +104,7 @@ export default async function LocaleLayout({
                 <div dir={isRTL(locale) ? "rtl" : "ltr"}>
                     {children}
                     <Footer />
+                    <VisitShopPrompt locale={locale} />
                 </div>
                 <MobileTabBar locale={locale} />
                 <CartDrawer />

@@ -22,7 +22,7 @@ The repo has no test runner. To verify a change, run lint and a type-check, then
 
 ## Architecture in one paragraph
 
-Kachabity is a Next.js 15 App Router storefront for handcrafted Tunisian products: React 19, Tailwind v4, Ant Design 6 (admin only). Every `/api` request is served by the NestJS 11 app in `api/` on plain Postgres 17, with files in S3-compatible storage (AWS S3). Supabase is no longer used. The site deploys on Vercel and the API on one AWS server (docs/DEPLOY.md). Locales are `en`, `fr`, `ar`, default `ar` (RTL).
+Kachabity is a Next.js 15 App Router storefront for handcrafted Tunisian products: React 19, Tailwind v4, Ant Design 6 (admin only). Every `/api` request is served by the NestJS 11 app in `api/` on plain Postgres 17, with files in S3-compatible storage (AWS S3). Supabase is no longer used. The site deploys on Vercel and the API on one AWS server (docs/DEPLOY.md). Locales are `en`, `fr`, `ar` (RTL), default `fr`.
 
 ## Rules for every change
 

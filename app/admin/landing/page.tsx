@@ -46,6 +46,7 @@ const SECTION_LABELS: Record<HomeSectionKey, string> = {
     reviews: "Customer reviews",
     how_to_order: "How to order",
     faq: "FAQ",
+    shop_location: "Shop location",
 };
 
 interface PickerInfo {

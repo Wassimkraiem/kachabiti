@@ -3,13 +3,14 @@
 import { useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
 import { headerConfig } from "@/lib/config";
 import { footerConfig, type FooterLink, type FooterSection as FooterSectionType } from "@/lib/footer-config";
 import { useLanguageSafe } from "@/lib/language-context";
 import SocialLinks from "../sections/SocialLinks";
 import FooterSection from "./FooterSection";
 import NewsletterForm from "../sections/NewsletterForm";
+import ShopLocation from "../landing/ShopLocation";
 
 const footerTranslations = {
     en: {
@@ -129,6 +130,8 @@ export default function Footer() {
         ? (localeParam[0] || languageContext?.locale || "en")
         : (localeParam || languageContext?.locale || "en");
     const t = footerTranslations[locale as keyof typeof footerTranslations] || footerTranslations.en;
+    // The home page has the shop location as one of its sections (landing key shop_location).
+    const onHome = usePathname() === `/${locale}`;
 
     // Create translated sections
     const translatedSections = useMemo(() => {
@@ -167,6 +170,8 @@ export default function Footer() {
     );
 
     return (
+        <>
+        {!onHome && <ShopLocation locale={locale} />}
         <footer className="w-full bg-white border-t border-[#842E1B]">
             <div className="max-w-7xl mx-auto px-4 py-12">
                 {/* Main Footer Content */}
@@ -238,5 +243,6 @@ export default function Footer() {
                 </div>
             </div>
         </footer>
+        </>
     );
 }

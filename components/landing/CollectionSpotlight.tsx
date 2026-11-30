@@ -35,7 +35,7 @@ export default function CollectionSpotlight({ locale, collection }: CollectionSp
             className={`${reemKufi.variable} w-full bg-[var(--wool-brown)] text-[var(--wool-undyed)]`}
         >
             <div className="woven-band" aria-hidden="true" />
-            <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-12 lg:py-20">
+            <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-12 lg:py-20">
                 <div className="text-start lg:pt-4">
                     <h2 className="font-[family-name:var(--font-kufi)] text-5xl font-bold leading-none text-[var(--wool-undyed)] sm:text-6xl">
                         {collection.name}

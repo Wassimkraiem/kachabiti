@@ -5,8 +5,8 @@ export const SHOW_RATINGS = false;
 export const headerConfig = {
     contact: {
         phone: process.env.NEXT_PUBLIC_PHONE || "+216 55 558 648",
-        address: process.env.NEXT_PUBLIC_ADRESS || "Khniss - Manastir - Tunis",
-        location: process.env.NEXT_PUBLIC_LOCATION || "Khniss - Manastir - Tunis"
+        address: process.env.NEXT_PUBLIC_ADRESS || "Monastir, Tunisie",
+        location: process.env.NEXT_PUBLIC_LOCATION || "Monastir, Tunisie"
 
     },
 

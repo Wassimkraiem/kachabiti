@@ -683,6 +683,7 @@ const entries: Entry[] = [
     ["Customer reviews", "Avis clients", "آراء العملاء"],
     ["How to order", "Comment commander", "طريقة الطلب"],
     ["FAQ", "FAQ", "الأسئلة الشائعة"],
+    ["Shop location", "Emplacement de la boutique", "موقع المحل"],
     ["Pinned products come first, in this order, then the newest products.", "Les produits épinglés d'abord, dans cet ordre, puis les plus récents.", "المنتجات المثبتة أولاً بهذا الترتيب، ثم أحدث المنتجات."],
     ["Pinned products come first, then the best sellers.", "Les produits épinglés d'abord, puis les meilleures ventes.", "المنتجات المثبتة أولاً، ثم الأكثر مبيعاً."],
     ["Pinned products come first, then the latest discounts. A product only shows here while it has an active discount.", "Les produits épinglés d'abord, puis les dernières remises. Un produit n'apparaît ici que s'il a une remise active.", "المنتجات المثبتة أولاً، ثم أحدث التخفيضات. لا يظهر المنتج هنا إلا إذا كان عليه تخفيض نشط."],

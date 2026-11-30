@@ -5,7 +5,7 @@ import { absoluteUrl } from '@/lib/structured-data'
 import { supportedLanguages, defaultLanguage } from '@/lib/language-utils'
 
 // The public pages and every live category and product, once per language, each listing all
-// languages as hreflang alternates (x-default: Arabic, the default).
+// languages as hreflang alternates (x-default: French, the default).
 const PAGES = ['', '/products', '/categories', '/promotions', '/faq', '/about', '/contact', '/shipping', '/privacy', '/terms-and-conditions']
 
 const liveProducts = cachedCatalogQuery('sitemap-products', async () => {

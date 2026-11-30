@@ -63,7 +63,7 @@ function stageOf(orderStatus: string, delivery: OrderDelivery | null): CustomerS
 
 /** The shopper's view of an order's delivery: a four-step progress bar and what it means. */
 export default function OrderTracking({ orderStatus, delivery, locale }: { orderStatus: string; delivery: OrderDelivery | null; locale: string }) {
-    const text = translations[(locale as keyof typeof translations) in translations ? (locale as keyof typeof translations) : "ar"];
+    const text = translations[(locale as keyof typeof translations) in translations ? (locale as keyof typeof translations) : "fr"];
     const stage = stageOf(orderStatus, delivery);
     const step = STEP[stage as CustomerStage];
     const off = step === undefined;
